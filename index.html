@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amor Infinito ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ff6a88, #ff99ac);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    overflow: hidden;
+}
+
+.container {
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(12px);
+    border-radius: 28px;
+    padding: 25px;
+    width: 92%;
+    max-width: 430px;
+    text-align: center;
+    box-shadow: 0 30px 45px rgba(0,0,0,0.3);
+    animation: fadeIn 1s ease;
+}
+
+h1, h2 {
+    margin-bottom: 10px;
+}
+
+p {
+    font-size: 15px;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 40px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    background: #fff;
+    color: #ff4b6e;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    background: #ffe1ea;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.cell {
+    background: rgba(255,255,255,0.25);
+    border-radius: 18px;
+    height: 80px;
+    font-size: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.cell:hover {
+    background: rgba(255,255,255,0.45);
+    transform: scale(1.08);
+}
+
+.hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+}
+
+.heart {
+    position: absolute;
+    font-size: 20px;
+    animation: float 6s linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_9f7c9a2f69.mp3?filename=romantic-piano-112191.mp3" type="audio/mpeg">
+</audio>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="container" id="game">
+    <h1>Hola amor ❤️</h1>
+    <p>Te hice un jueguito romántico<br>inspirado en Candy Crush 🍬</p>
+    <button onclick="startGame()">Jugar 💕</button>
+</div>
+
+<script>
+const emojis = ["❤️","💖","💕","💘","💝","💞"];
+let score = 0;
+let target = 3;
+
+function floatingHearts() {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = "❤️";
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.fontSize = (Math.random()*20+15)+"px";
+    h.style.animationDuration = (Math.random()*3+4)+"s";
+    document.getElementById("hearts").appendChild(h);
+    setTimeout(()=>h.remove(),7000);
+}
+setInterval(floatingHearts, 500);
+
+function startGame() {
+    document.getElementById("music").play();
+    score = 0;
+    target = Math.floor(Math.random()*3)+3;
+
+    document.getElementById("game").innerHTML = `
+        <h2>Nivel del Amor 💗</h2>
+        <p>Encuentra ${target} corazones iguales</p>
+        <div class="grid" id="grid"></div>
+        <p>Puntos: <span id="score">0</span></p>
+    `;
+
+    const grid = document.getElementById("grid");
+    for(let i=0;i<9;i++){
+        const cell = document.createElement("div");
+        cell.className = "cell";
+        const emoji = emojis[Math.floor(Math.random()*emojis.length)];
+        cell.innerHTML = emoji;
+        cell.onclick = () => tap(cell, emoji);
+        grid.appendChild(cell);
+    }
+}
+
+let current = null;
+
+function tap(cell, emoji) {
+    if(!current){
+        current = emoji;
+        score = 1;
+    } else {
+        if(emoji === current){
+            score++;
+        } else {
+            current = emoji;
+            score = 1;
+        }
+    }
+    document.getElementById("score").innerText = score;
+
+    if(score >= target){
+        win();
+    }
+}
+
+function win() {
+    document.getElementById("game").innerHTML = `
+        <h1>Ganaste ❤️</h1>
+        <p>Cada vez que juegas,<br>me enamoro más de ti</p>
+        <button onclick="startGame()">Jugar otra vez 🔁</button>
+        <button onclick="final()">Mensaje final 💌</button>
+    `;
+}
+
+function final() {
+    document.getElementById("game").innerHTML = `
+        <h1>Te amo 💖</h1>
+        <p>No importa cuántas veces juguemos,<br>siempre te elegiría a ti</p>
+        <button onclick="startGame()">Seguir jugando 🎮</button>
+    `;
+}
+</script>
+
+</body>
+</html>
